@@ -1,0 +1,42 @@
+/* Container to hide overflow */
+.logo-scroll-container {
+  width: 100%;
+  overflow: hidden !important;
+}
+
+.logo-scroll {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  animation: marquee 12s linear infinite; /* Custom scrolling animation */
+}
+
+.logo {
+  display: block;
+  max-height: 50px;
+  width: auto;
+  max-width: 140px;
+  margin-right: 0;
+  object-fit: contain;
+}
+
+/* Keyframe for scrolling from right to left */
+@keyframes marquee {
+  0% {
+    transform: translateX(0); /* Start from the far right */
+  }
+  100% {
+    transform: translateX(-100%); /* End on the far left */
+  }
+}
+
+@media (max-width: 768px) {
+  .logo-scroll {
+    gap: 28px;
+  }
+
+  .logo {
+    max-height: 40px;
+    max-width: 110px;
+  }
+}
